@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TicTacToon | Think. Play. Unlock!</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-decoration decoration-one">✿</div>
+    <div class="background-decoration decoration-two">✦</div>
+    <div class="background-decoration decoration-three">♡</div>
+    <div class="background-decoration decoration-four">✧</div>
+
+    <main class="app-container">
+
+        <!-- LOGO -->
+        <header class="game-header">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="TicTacToon Logo" class="game-logo" height="90" width="90" >
+            </div>
+
+            <div class="logo-text">
+    <h1>TicTac<span>Toon</span></h1>
+    <p>Think. Play. Unlock!</p>
+</div>
+
+            <div class="header-badge">
+                <span>⭐</span> Toon Collector
+            </div>
+        </header>
+
+        <!-- CHARACTER SELECTION -->
+        <section class="selection-section">
+
+            <!-- PLAYER NICKNAME -->
+
+            <div class="nickname-section">
+                <label for="playerNickname">✨ What should we call you?</label>
+
+
+                <input type="text" id="playerNickname" placeholder="Enter your nickname..." maxlength="16"
+                    autocomplete="nickname">
+
+                <p>Your nickname will appear throughout your adventure!</p>
+
+
+            </div>
+
+
+            <div class="welcome-text">
+                <span class="eyebrow">✨ YOUR ADVENTURE STARTS HERE ✨</span>
+
+                <h2>Choose Your <span>Toon!</span></h2>
+
+                <p>
+                    Pick your favourite character and get ready to
+                    challenge the computer!
+                </p>
+            </div>
+
+            <!-- COLLECTION STATUS -->
+            <div class="collection-status">
+
+                <div class="collection-info">
+                    <div class="collection-icon">🎁</div>
+
+                    <div>
+                        <h3>Your Toon Collection</h3>
+                        <p>Win games to unlock more characters!</p>
+                    </div>
+                </div>
+
+                <div class="collection-count">
+                    <span id="unlockedCount">5</span>
+                    <span class="count-divider">/</span>
+                    <span>20</span>
+                    <span class="count-label">UNLOCKED</span>
+                </div>
+
+            </div>
+
+            <!-- FILTERS -->
+            <div class="character-toolbar">
+
+                <div class="filter-buttons">
+                    <button class="filter-btn" data-filter="all">
+                        All Toons
+                    </button>
+
+
+                    <button class="filter-btn active" data-filter="unlocked">
+                        🔓 Unlocked
+                    </button>
+
+                    <button class="filter-btn" data-filter="locked">
+                        🔒 Locked
+                    </button>
+
+
+                </div>
+
+
+                <span class="character-total" id="characterTotal">
+                    20 Characters
+                </span>
+
+            </div>
+
+            <!-- CHARACTER GRID -->
+            <div class="character-grid" id="characterGrid">
+                <!-- Characters are generated using JavaScript -->
+            </div>
+
+            <!-- SELECTED CHARACTER -->
+            <div class="selected-preview">
+
+                <div class="preview-avatar" id="previewAvatar">
+                    🐻
+                </div>
+
+                <div class="preview-details">
+                    <span class="preview-label">YOUR CHARACTER</span>
+                    <h3 id="selectedName">Bubbles the Bear</h3>
+                    <p id="selectedDescription">
+                        Sweet, cheerful and always ready to play!
+                    </p>
+                </div>
+
+                <div class="ready-badge">
+                    <span>✓</span> Ready to play
+                </div>
+
+            </div>
+
+            <!-- PLAY BUTTON -->
+            <button class="play-button" id="playButton">
+                <span>Let's Play!</span>
+                <span class="play-arrow">➜</span>
+            </button>
+
+            <p class="bottom-note">
+                🌷 Every win unlocks a new friend. Collect all 50!
+            </p>
+
+        </section>
+
+        <footer class="game-footer">
+            Made with <span>♥</span> for the love of games
+        </footer>
+
+    </main>
+
+
+    <script src="js/selection.js"></script>
+
+
+
+</body>
+
+</html>

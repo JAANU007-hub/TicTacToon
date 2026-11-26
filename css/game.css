@@ -1,0 +1,671 @@
+/* GAME PAGE */
+.game-page {
+min-height: 100vh;
+background: linear-gradient(135deg, #fff5fb, #f1edff, #eaf7ff);
+font-family: 'Nunito', sans-serif;
+color: #55415e;
+}
+
+.game-container {
+width: min(100% - 32px, 850px);
+margin: auto;
+padding: 24px 0 32px;
+}
+
+.game-topbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 28px;
+}
+
+.back-button {
+padding: 10px 15px;
+border-radius: 14px;
+background: white;
+color: #78568c;
+text-decoration: none;
+font-weight: 800;
+box-shadow: 0 4px 12px #74518b12;
+}
+
+.game-logo-small {
+width: 110px;
+max-height: 65px;
+object-fit: contain;
+}
+
+.level-badge {
+padding: 10px 14px;
+border-radius: 14px;
+background: #fff0b8;
+color: #85601d;
+font-weight: 900;
+font-size: 0.85rem;
+}
+
+.game-welcome {
+text-align: center;
+margin: 20px 0 26px;
+}
+
+.game-eyebrow {
+color: #bd75b7;
+font-weight: 900;
+font-size: 0.8rem;
+letter-spacing: 2px;
+}
+
+.game-welcome h1 {
+margin: 10px 0;
+font-family: 'Fredoka', sans-serif;
+font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.game-welcome h1 span {
+color: #d76bb9;
+}
+
+.game-welcome > p:last-child {
+color: #8c7a96;
+}
+
+.scoreboard {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+margin: 24px auto;
+}
+
+.score-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 5px;
+width: 130px;
+padding: 16px;
+border-radius: 22px;
+background: white;
+box-shadow: 0 7px 22px #75538b12;
+}
+
+.score-icon {
+font-size: 1.5rem;
+}
+
+.score-label {
+color: #9b84a2;
+font-size: 0.72rem;
+font-weight: 900;
+text-align: center;
+}
+
+.score-card strong {
+color: #7853a0;
+font-size: 1.8rem;
+}
+
+.score-divider {
+color: #d17ebf;
+font-family: 'Fredoka', sans-serif;
+font-weight: 700;
+}
+
+.players-area {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 22px;
+margin: 30px auto 20px;
+}
+
+.player-profile {
+width: 180px;
+padding: 18px 12px;
+border: 3px solid transparent;
+border-radius: 24px;
+background: #ffffffc9;
+text-align: center;
+transition: border-color 0.2s, transform 0.2s;
+}
+
+.player-profile.active-turn {
+border-color: #46bd79;
+box-shadow: 0 0 0 4px #46bd791c;
+transform: translateY(-3px);
+}
+
+.turn-indicator {
+min-height: 18px;
+margin-bottom: 10px;
+color: #46a96f;
+font-size: 0.7rem;
+font-weight: 900;
+visibility: hidden;
+}
+
+.player-profile.active-turn .turn-indicator {
+visibility: visible;
+}
+
+.profile-image-box {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 105px;
+height: 105px;
+margin: auto;
+overflow: hidden;
+border: 3px solid #f0dff4;
+border-radius: 24px;
+background: #fff1fb;
+}
+
+.profile-image-box img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.player-profile h3 {
+margin: 12px 0 3px;
+font-family: 'Fredoka', sans-serif;
+font-size: 1.15rem;
+overflow-wrap: anywhere;
+}
+
+.player-profile > p {
+margin: 0;
+color: #a18ba6;
+font-size: 0.85rem;
+}
+
+.versus-decoration {
+color: #bf75bd;
+font-family: 'Fredoka', sans-serif;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.turn-message {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+margin: 22px auto;
+padding: 15px;
+border: 1px solid #f2dff1;
+border-radius: 18px;
+background: #fff9fe;
+color: #8b5d91;
+font-weight: 800;
+text-align: center;
+}
+
+.turn-message p {
+margin: 0;
+}
+
+.board-section {
+display: flex;
+justify-content: center;
+margin: 24px 0;
+}
+
+.game-board {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+width: min(100%, 360px);
+aspect-ratio: 1;
+padding: 12px;
+border: 3px solid #e4d2f0;
+border-radius: 26px;
+background: #e8dcf5;
+box-shadow: 0 12px 28px #72518b1a;
+}
+
+.game-cell {
+display: flex;
+align-items: center;
+justify-content: center;
+min-width: 0;
+border: none;
+border-radius: 17px;
+background: white;
+color: #d76bb9;
+font-family: 'Fredoka', sans-serif;
+font-size: clamp(2.8rem, 10vw, 4rem);
+font-weight: 700;
+cursor: pointer;
+transition: transform 0.15s, background 0.15s;
+}
+
+.game-cell:hover:empty {
+background: #fff2fb;
+transform: scale(0.97);
+}
+
+.game-cell:disabled {
+cursor: not-allowed;
+}
+
+.game-cell:focus-visible,
+.control-button:focus-visible,
+.back-button:focus-visible {
+outline: 3px solid #9364c5;
+outline-offset: 3px;
+}
+
+.game-controls {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px;
+margin-top: 24px;
+}
+
+.control-button {
+padding: 12px 18px;
+border: 2px solid #ead8f0;
+border-radius: 15px;
+background: white;
+color: #795b8c;
+font-family: 'Nunito', sans-serif;
+font-weight: 900;
+cursor: pointer;
+transition: transform 0.2s, background 0.2s;
+}
+
+.control-button:hover {
+background: #fff0fb;
+transform: translateY(-2px);
+}
+
+.game-footer {
+margin-top: 35px;
+color: #a18ba6;
+text-align: center;
+font-size: 0.85rem;
+}
+
+.game-footer span {
+color: #e57ab9;
+}
+
+@media (max-width: 520px) {
+.game-container {
+width: min(100% - 20px, 850px);
+padding-top: 16px;
+}
+
+.game-topbar {
+    flex-wrap: wrap;
+}
+
+.game-logo-small {
+    width: 85px;
+}
+
+.players-area {
+    gap: 8px;
+}
+
+.player-profile {
+    width: 145px;
+    padding: 14px 8px;
+}
+
+.profile-image-box {
+    width: 85px;
+    height: 85px;
+    border-radius: 20px;
+}
+
+.versus-decoration {
+    font-size: 0.8rem;
+}
+
+.score-card {
+    width: 110px;
+    padding: 12px 8px;
+}
+
+.game-board {
+    gap: 7px;
+    padding: 9px;
+    border-radius: 21px;
+}
+
+.game-cell {
+    border-radius: 13px;
+}
+
+}
+
+
+
+/* =====================================
+LEVEL 1: HONEYBEES & FLOWERS
+===================================== */
+
+.game-page {
+background: linear-gradient(
+135deg,
+#fff9d9,
+#fff0b3,
+#ffe7a0
+);
+color: #67471c;
+}
+
+.game-welcome h1 span {
+color: #d99416;
+}
+
+.game-eyebrow {
+color: #b78319;
+}
+
+.level-badge {
+background: #ffe28a;
+color: #80530b;
+border: 2px solid #f2c653;
+}
+
+.score-card {
+background: #fffdf2;
+border: 2px solid #f6df91;
+}
+
+.score-card strong {
+color: #c18a12;
+}
+
+.score-label {
+color: #98763b;
+}
+
+.player-profile {
+background: #fffdf3;
+border-color: #f5e6b8;
+}
+
+/* Keep the green turn indicator */
+.player-profile.active-turn {
+border-color: #46bd79;
+box-shadow: 0 0 0 4px #46bd791c;
+}
+
+.profile-image-box {
+background: #fff5c9;
+border-color: #f0d57d;
+border-radius: 24px;
+}
+
+.turn-message {
+background: #fffdf0;
+border-color: #f1d98c;
+color: #88621b;
+}
+
+/* Honey-colored board */
+.game-board {
+background-color: #eebc43;
+background-image:
+linear-gradient(
+30deg,
+#f7d776 12%,
+transparent 12.5%,
+transparent 87%,
+#f7d776 87.5%,
+#f7d776
+),
+linear-gradient(
+150deg,
+#f7d776 12%,
+transparent 12.5%,
+transparent 87%,
+#f7d776 87.5%,
+#f7d776
+),
+linear-gradient(
+30deg,
+#f7d776 12%,
+transparent 12.5%,
+transparent 87%,
+#f7d776 87.5%,
+#f7d776
+),
+linear-gradient(
+150deg,
+#f7d776 12%,
+transparent 12.5%,
+transparent 87%,
+#f7d776 87.5%,
+#f7d776
+);
+background-size: 40px 70px;
+border: 3px solid #dba32c;
+border-radius: 24px;
+box-shadow: 0 12px 28px #ad7c251c;
+}
+
+.game-cell {
+background: #fffbee;
+color: #d69b20;
+border: 2px solid #f6e2a1;
+border-radius: 16px;
+}
+
+.game-cell:hover:empty {
+background: #fff3c5;
+}
+
+.control-button {
+background: #fffdf2;
+border-color: #f0d58a;
+color: #805b19;
+}
+
+.control-button:hover {
+background: #fff1bd;
+}
+
+.back-button {
+color: #805b19;
+}
+
+.game-footer {
+color: #98763b;
+}
+
+.game-footer span {
+color: #d99416;
+}
+
+
+/* HONEYBEE BACKGROUND IMAGE */
+
+.game-page {
+background:
+linear-gradient(
+rgba(255, 249, 217, 0.919),
+rgba(255, 240, 179, 0.803)
+),
+url("../images/honey-background.png");
+
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+min-height: 100vh;
+
+
+}
+
+/* Keep the game elements easy to see */
+.game-welcome,
+.score-card,
+.player-profile,
+.turn-message,
+.game-board,
+.game-controls {
+backdrop-filter: blur(5px);
+}
+
+
+
+/* LEVEL 1: HONEYBEES */
+.game-page[data-theme="1"] {
+    background: linear-gradient(135deg, #fff9d9, #ffe7a0);
+}
+
+/* LEVEL 2: PIZZA PARTY */
+.game-page[data-theme="2"] {
+    background: linear-gradient(135deg, #ffe6dc, #ffc9a9);
+}
+
+/* LEVEL 3: SPACE ADVENTURE */
+.game-page[data-theme="3"] {
+    background: linear-gradient(135deg, #e6e1ff, #d4e5ff);
+}
+
+/* LEVEL 4: HALLOWEEN */
+.game-page[data-theme="4"] {
+    background: linear-gradient(135deg, #34264d, #76518b);
+    color: #ffffff;
+}
+
+/* LEVEL 5: COFFEE CAFÉ */
+.game-page[data-theme="5"] {
+    background: linear-gradient(135deg, #f8e5d0, #e5c3a0);
+}
+
+/* LEVEL RESULT POPUP */
+
+.level-popup-overlay[hidden] {
+display: none !important;
+}
+
+.level-popup-overlay {
+position: fixed;
+inset: 0;
+z-index: 9999;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+background: rgba(55, 35, 65, 0.55);
+backdrop-filter: blur(7px);
+}
+
+.level-popup {
+width: min(100%, 430px);
+padding: 30px 24px;
+border: 3px solid #f3d9f0;
+border-radius: 30px;
+background: linear-gradient(145deg, #fffaff, #fff4d9);
+box-shadow: 0 20px 60px rgba(45, 25, 55, 0.25);
+text-align: center;
+animation: popupAppear 0.35s ease-out;
+}
+
+.popup-trophy {
+margin-bottom: 8px;
+font-size: 3.5rem;
+}
+
+.popup-level-label {
+color: #c17ab6;
+font-size: 0.78rem;
+font-weight: 900;
+letter-spacing: 2px;
+}
+
+.level-popup h2 {
+margin: 10px 0;
+color: #704b82;
+font-family: 'Fredoka', sans-serif;
+font-size: 1.8rem;
+}
+
+.popup-theme {
+margin: 10px 0 20px;
+color: #a57d29;
+font-weight: 800;
+}
+
+.level-popup h3 {
+margin-bottom: 8px;
+color: #bd6bb0;
+font-family: 'Fredoka', sans-serif;
+font-size: 1.25rem;
+}
+
+.popup-message {
+color: #8f7b95;
+line-height: 1.5;
+}
+
+.popup-score {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+align-items: center;
+gap: 8px;
+margin: 22px 0;
+padding: 14px;
+border-radius: 18px;
+background: #f8eafa;
+color: #785b84;
+font-size: 0.85rem;
+font-weight: 800;
+}
+
+.popup-score strong {
+color: #b75ba5;
+font-size: 1.25rem;
+}
+
+.popup-score-divider {
+padding: 0 5px;
+color: #d2a1cb;
+}
+
+.next-level-button {
+width: 100%;
+padding: 15px;
+border: none;
+border-radius: 17px;
+background: linear-gradient(135deg, #e99bd3, #b79be9);
+color: white;
+font-family: 'Fredoka', sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(183, 135, 195, 0.25);
+transition: transform 0.2s;
+}
+
+.next-level-button:hover {
+transform: translateY(-2px);
+}
+
+@keyframes popupAppear {
+from {
+opacity: 0;
+transform: translateY(15px) scale(0.96);
+}
+
+
+to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+}
